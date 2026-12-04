@@ -7,10 +7,59 @@ import { gfmHeadingId } from "marked-gfm-heading-id";
 import mermaid from "mermaid";
 import Prism from "prismjs";
 import "prismjs/components/prism-bash.js";
+import "prismjs/components/prism-c.js";
+import "prismjs/components/prism-cpp.js";
+import "prismjs/components/prism-csharp.js";
+import "prismjs/components/prism-cmake.js";
+import "prismjs/components/prism-csv.js";
+import "prismjs/components/prism-diff.js";
+import "prismjs/components/prism-docker.js";
+import "prismjs/components/prism-glsl.js";
+import "prismjs/components/prism-go.js";
+import "prismjs/components/prism-graphql.js";
+import "prismjs/components/prism-http.js";
+import "prismjs/components/prism-ini.js";
+import "prismjs/components/prism-java.js";
+import "prismjs/components/prism-jq.js";
 import "prismjs/components/prism-json.js";
+import "prismjs/components/prism-jsx.js";
+import "prismjs/components/prism-kotlin.js";
+import "prismjs/components/prism-latex.js";
+import "prismjs/components/prism-llvm.js";
+import "prismjs/components/prism-lua.js";
+import "prismjs/components/prism-makefile.js";
 import "prismjs/components/prism-markdown.js";
+import "prismjs/components/prism-matlab.js";
+import "prismjs/components/prism-nasm.js";
+import "prismjs/components/prism-nix.js";
+import "prismjs/components/prism-objectivec.js";
+import "prismjs/components/prism-opencl.js";
+import "prismjs/components/prism-perl.js";
+import "prismjs/components/prism-markup-templating.js";
+import "prismjs/components/prism-php.js";
+import "prismjs/components/prism-powershell.js";
+import "prismjs/components/prism-protobuf.js";
+import "prismjs/components/prism-python.js";
+import "prismjs/components/prism-r.js";
+import "prismjs/components/prism-regex.js";
+import "prismjs/components/prism-ruby.js";
+import "prismjs/components/prism-rust.js";
+import "prismjs/components/prism-scala.js";
+import "prismjs/components/prism-scss.js";
+import "prismjs/components/prism-shell-session.js";
+import "prismjs/components/prism-sql.js";
+import "prismjs/components/prism-swift.js";
+import "prismjs/components/prism-toml.js";
 import "prismjs/components/prism-typescript.js";
+import "prismjs/components/prism-tsx.js";
+import "prismjs/components/prism-verilog.js";
+import "prismjs/components/prism-wgsl.js";
 import "prismjs/components/prism-yaml.js";
+import "prismjs/components/prism-zig.js";
+
+if (Prism.languages.cpp && !Prism.languages.cuda) {
+  Prism.languages.cuda = Prism.languages.cpp;
+}
 
 type SourceToken = Token & {
   items?: SourceToken[];
@@ -327,44 +376,100 @@ function renderMath(target: HTMLElement, macros?: KatexOptions["macros"]): void 
 const CODE_LANGUAGE_ALIASES: Record<string, string> = {
   "c#": "csharp",
   "c++": "cpp",
+  cc: "cpp",
+  console: "shell-session",
+  cs: "csharp",
+  cu: "cuda",
+  cuh: "cuda",
+  cxx: "cpp",
+  dockerfile: "docker",
+  hh: "cpp",
+  hpp: "cpp",
   htm: "html",
   js: "javascript",
+  jsonc: "json",
+  jsonl: "json",
+  make: "makefile",
   md: "markdown",
+  mk: "makefile",
   objc: "objectivec",
+  patch: "diff",
+  proto: "protobuf",
+  ps1: "powershell",
+  pwsh: "powershell",
   py: "python",
+  py3: "python",
+  python3: "python",
   rb: "ruby",
+  rs: "rust",
   sh: "bash",
   shell: "bash",
+  tex: "latex",
   text: "none",
   plaintext: "none",
   txt: "none",
   ts: "typescript",
   yml: "yaml",
+  zsh: "bash",
 };
 
 const CODE_LANGUAGE_LABELS: Record<string, string> = {
   bash: "Bash",
   c: "C",
+  cmake: "CMake",
   cpp: "C++",
   csharp: "C#",
   css: "CSS",
+  csv: "CSV",
+  cuda: "CUDA",
+  diff: "Diff",
+  docker: "Dockerfile",
+  glsl: "GLSL",
+  go: "Go",
+  graphql: "GraphQL",
   html: "HTML",
+  http: "HTTP",
+  ini: "INI",
   java: "Java",
   javascript: "JavaScript",
+  jq: "jq",
   json: "JSON",
   jsx: "JSX",
+  kotlin: "Kotlin",
+  latex: "LaTeX",
+  llvm: "LLVM IR",
+  lua: "Lua",
+  makefile: "Makefile",
   markdown: "Markdown",
   markup: "Markup",
+  matlab: "MATLAB",
+  nasm: "NASM",
+  nix: "Nix",
   none: "Text",
   objectivec: "Objective-C",
+  opencl: "OpenCL",
+  perl: "Perl",
+  php: "PHP",
+  powershell: "PowerShell",
+  protobuf: "Protobuf",
   python: "Python",
+  r: "R",
+  regex: "Regex",
   ruby: "Ruby",
   rust: "Rust",
+  scala: "Scala",
+  scss: "SCSS",
+  "shell-session": "Shell",
   sql: "SQL",
+  swift: "Swift",
+  toml: "TOML",
   tsx: "TSX",
   typescript: "TypeScript",
+  verilog: "Verilog",
+  wgsl: "WGSL",
   xml: "XML",
   yaml: "YAML",
+  zig: "Zig",
 };
 
 function normalizeCodeLanguage(language: string): string {

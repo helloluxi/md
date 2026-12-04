@@ -33,7 +33,7 @@
   border-radius: 8px;
   background: var(--note-renderer-code-background, #101318) !important;
 }
-.note-renderer pre code { padding: 0; background: transparent; }
+.note-renderer pre code { padding: 0; border-radius: 0; background: transparent; color: var(--note-renderer-code-text, #ccc); }
 .note-renderer blockquote {
   padding-left: 12px;
   border-left: 3px solid var(--note-renderer-accent, #0969da);

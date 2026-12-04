@@ -44,3 +44,35 @@ test("escaped brackets inside a paragraph stay literal text", async () => {
   expect(target.querySelectorAll(".katex")).toHaveLength(0);
   expect(target.textContent).toContain("[not math] here");
 });
+
+test("highlights Python, C++, CUDA, Rust, SQL, and TSX code blocks", async () => {
+  const { renderMarkdown } = await import("./index.js");
+  const target = document.createElement("div");
+
+  await renderMarkdown([
+    "```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```",
+    "```py\nx = [i for i in range(10)]\n```",
+    "```cpp\nint main() { return 0; }\n```",
+    "```cuda\n__global__ void kernel(float* x) { x[0] = 1.0f; }\n```",
+    "```rust\nfn main() { let x = 42; }\n```",
+    "```sql\nSELECT id FROM items WHERE active = 1;\n```",
+    "```tsx\nexport const View = () => <div className=\"a\">{1}</div>;\n```",
+  ].join("\n\n"), target);
+
+  for (const selector of [
+    "code.language-python .token.keyword",
+    "code.language-python .token.function",
+    "code.language-cpp .token.keyword",
+    "code.language-cuda .token.keyword",
+    "code.language-rust .token.keyword",
+    "code.language-sql .token.keyword",
+    "code.language-tsx .token.keyword",
+  ]) {
+    expect(target.querySelector(selector)).not.toBeNull();
+  }
+});
+
+test("pre code stylesheet resets inline code error tint", async () => {
+  const css = await Bun.file(new URL("./style.css", import.meta.url)).text();
+  expect(css).toMatch(/\.note-renderer pre code\s*\{[^}]*color:\s*var\(--note-renderer-code-text,\s*#ccc\)/);
+});
